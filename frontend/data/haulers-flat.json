@@ -2952,5 +2952,22 @@
     "isClaimed": false,
     "description": "",
     "certification": ""
+  },
+  {
+    "name": "Oasis Pool Water",
+    "slug": "oasis-pool-water",
+    "phone": "(847) 450-3915",
+    "website": "https://oasispoolwater.com/",
+    "city": "South Beloit",
+    "state": "IL",
+    "zip": "61080",
+    "serviceArea": "Northern Illinois and Southern Wisconsin, including the Stateline and Rockford, Lake Geneva, Janesville, Kenosha, Racine, McHenry County, northwest Chicago suburbs, and the Rochelle area. Availability depends on the delivery address, site access, and schedule. Commercial projects quoted individually.",
+    "waterType": "",
+    "truckCapacity": "6200",
+    "isActive": true,
+    "isVerifiedPro": false,
+    "isClaimed": true,
+    "description": "Oasis Pool Water provides pool and bulk water delivery from South Beloit and Rochelle, Illinois. We deliver up to 6,200 gallons per tanker load for new pools, liner replacements, seasonal openings, drain-and-clean refills, top-offs and commercial projects. Commercial capabilities include construction water, data center projects, pipeline pressure testing, dust control, water transfers and emergency water hauling. Call or text 847-450-3915 for availability and a quote.",
+    "certification": ""
   }
 ]
