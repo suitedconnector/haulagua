@@ -65,6 +65,32 @@ async function sendSignupNotification(payload: Record<string, unknown>) {
   }
 }
 
+async function sendSignupConfirmation(to: string) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn('[haulers] RESEND_API_KEY missing — skipping confirmation');
+    return;
+  }
+
+  try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { error } = await resend.emails.send({
+      from: 'Haulagua <notifications@haulagua.com>',
+      to,
+      replyTo: ADMIN_EMAIL,
+      subject: 'We received your Haulagua signup',
+      text: "Thanks for signing up. We'll review your listing and aim to publish it within 24 hours. – Haulagua",
+    });
+    if (error) {
+      console.log('[haulers] Resend confirmation error:', error.message);
+    } else {
+      console.log('[haulers] Resend confirmation sent');
+    }
+  } catch (err) {
+    const error = err instanceof Error ? err : new Error(String(err));
+    console.log('[haulers] Resend confirmation error:', error.message);
+  }
+}
+
 export async function GET() {
   return NextResponse.json(haulersData, { status: 200 });
 }
@@ -131,6 +157,7 @@ export async function POST(req: NextRequest) {
   }));
 
   await sendSignupNotification(body);
+  await sendSignupConfirmation(haulerEmail);
 
   const webhookUrl = "https://script.google.com/macros/s/AKfycbyjtx2HW0uWh-7FabAZHXxRxKHpdpuuwsxRAcxppJysZYYWLGKY6hQampCbIUJXEOwJ/exec";
   try {
