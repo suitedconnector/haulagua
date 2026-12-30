@@ -21,6 +21,8 @@
     "check:slugs": "tsx scripts/check-slug-drift.ts"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1189.0",
+    "@aws-sdk/s3-request-presigner": "3.1189.0",
     "@hookform/resolvers": "^3.9.1",
     "@neondatabase/serverless": "^1.1.0",
     "@radix-ui/react-accordion": "1.2.12",

@@ -33,19 +33,32 @@ export function InsuranceUpload({
     setUploading(true);
 
     try {
-      const form = new FormData();
-      form.append("file", file);
-
-      const res = await fetch("/api/upload", { method: "POST", body: form });
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contentType: file.type, size: file.size }),
+      });
       const data = await res.json();
 
-      if (!res.ok || !data.url) {
+      if (!res.ok || !data.uploadUrl || !data.key) {
         setError(data.error ?? "Upload failed. Please try again.");
         setFileName("");
         return;
       }
 
-      onUpload(data.url);
+      const put = await fetch(data.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": file.type },
+        body: file,
+      });
+
+      if (!put.ok) {
+        setError("Upload failed. Please try again.");
+        setFileName("");
+        return;
+      }
+
+      onUpload(data.key);
     } catch {
       setError("Network error. Please try again.");
       setFileName("");
